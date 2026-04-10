@@ -8,6 +8,8 @@ const axiosInstance = axios.create({
   timeout: 10000,
 });
 
+export type Certificat = any;
+
 // Intercepteur pour ajouter le token
 axiosInstance.interceptors.request.use(
   (config) => {
@@ -43,7 +45,7 @@ axiosInstance.interceptors.response.use(
 // API Certificat
 export const certificatAPI = {
   // Créer une demande
-  create: async (data) => {
+  create: async (data: Record<string, any>) => {
     try {
       console.log('📤 Création certificat:', data);
       
@@ -55,7 +57,7 @@ export const certificatAPI = {
       console.error('❌ Erreur création certificat:', error);
       
       // Extraire le message d'erreur
-      const errorData = error.response?.data;
+      const errorData = (error as any ).response?.data;
       let errorMessage = 'Erreur lors de la création du certificat';
       
       if (errorData) {
@@ -105,7 +107,7 @@ export const certificatAPI = {
     } catch (error) {
       console.error('❌ Erreur chargement certificats:', error);
       
-      if (error.response?.status === 403) {
+      if ((error as any ).response?.status === 403) {
         throw new Error('Accès non autorisé');
       }
       
@@ -138,11 +140,11 @@ export const certificatAPI = {
   },
 
   // Changer le statut
-  updateStatut: async (id, statut, motif) => {
+  updateStatut: async (id: string | number, statut: string, motif?: string) => {
     try {
       console.log(`📤 Mise à jour statut certificat #${id}:`, statut);
       
-      const payload = { statut };
+      const payload:any = { statut };
       if (motif) {
         payload.motif = motif;
       }
@@ -158,7 +160,7 @@ export const certificatAPI = {
   },
 
   // Valider les données
-  validateCertificatData: (data) => {
+  validateCertificatData: (data:any) => {
     const errors = [];
     
     if (!data.nom_pere?.trim()) {
@@ -180,7 +182,7 @@ export const certificatAPI = {
   },
 
   // Récupérer les détails d'un certificat spécifique
-  getCertificatDetails: async (id) => {
+  getCertificatDetails: async (id:string) => {
     try {
       console.log(`📥 Chargement des détails du certificat #${id}...`);
       
@@ -189,7 +191,7 @@ export const certificatAPI = {
       
       if (response.data.certificats && Array.isArray(response.data.certificats)) {
         // Trouver le certificat spécifique
-        const certificat = response.data.certificats.find(c => c.id === id);
+        const certificat = response.data.certificats.find((c: any) => c.id === id);
         if (certificat) {
           console.log('✅ Détails du certificat trouvés:', certificat);
           return {
@@ -208,7 +210,7 @@ export const certificatAPI = {
 };
 
 // Fonctions utilitaires
-export const formatCertificatDate = (dateString) => {
+export const formatCertificatDate = (dateString: string) => {
   try {
     const date = new Date(dateString);
     return date.toLocaleDateString('fr-FR', {
@@ -223,7 +225,7 @@ export const formatCertificatDate = (dateString) => {
   }
 };
 
-export const formatSimpleDate = (dateString) => {
+export const formatSimpleDate = (dateString: string) => {
   try {
     const date = new Date(dateString);
     return date.toLocaleDateString('fr-FR');
@@ -232,7 +234,7 @@ export const formatSimpleDate = (dateString) => {
   }
 };
 
-export const getStatutCertificatLabel = (statut) => {
+export const getStatutCertificatLabel = (statut:any) => {
   const labels = {
     en_attente: 'En attente',
     en_cours: 'En cours de traitement',
@@ -240,10 +242,10 @@ export const getStatutCertificatLabel = (statut) => {
     retire: 'Retiré',
     rejete: 'Rejeté'
   };
-  return labels[statut] || statut;
+  return (labels as any)[statut] || statut;
 };
 
-export const getStatutCertificatBadge = (statut) => {
+export const getStatutCertificatBadge = (statut:any) => {
   const config = {
     en_attente: {
       classe: 'bg-yellow-100 text-yellow-800 border border-yellow-200 px-3 py-1 rounded-full text-sm font-medium',
@@ -267,7 +269,7 @@ export const getStatutCertificatBadge = (statut) => {
     }
   };
   
-  return config[statut] || {
+  return (config as any)[statut] || {
     classe: 'bg-gray-100 text-gray-800 border border-gray-200 px-3 py-1 rounded-full text-sm font-medium',
     label: statut
   };

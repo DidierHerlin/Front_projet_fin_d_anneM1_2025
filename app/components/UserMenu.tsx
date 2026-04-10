@@ -77,7 +77,7 @@ export function UserMenu() {
           const prenoms = profile.prenoms || '';
           const email = profile.email || user?.email || '';
           const role = profile.role || user?.role || '';
-          const photo_url = profile.photo_url || null;
+          // const photo_url = profile.photo_url || null;
 
           let displayName = 'Utilisateur';
           let nomComplet = '';
@@ -107,7 +107,7 @@ export function UserMenu() {
             role,
             nomComplet
           });
-          setPhotoUrl(photo_url);
+          // setPhotoUrl(photo_url);
           return;
         }
 
@@ -130,11 +130,11 @@ export function UserMenu() {
 
     loadUserInfo();
 
-    const handleStorageChange = (e) => {
-      if (e.key === 'user_profile') {
-        loadUserInfo();
-      }
-    };
+    const handleStorageChange = (e: StorageEvent) => {
+  if (e.key === 'user_profile') {
+    loadUserInfo();
+  }
+};
 
     window.addEventListener('storage', handleStorageChange);
     return () => window.removeEventListener('storage', handleStorageChange);

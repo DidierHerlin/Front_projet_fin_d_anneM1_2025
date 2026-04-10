@@ -84,7 +84,7 @@ export default function FiltersBar({
                 <option value="">Tous les statuts</option>
                 <option value="en_attente">En attente ({stats.parStatut.en_attente})</option>
                 <option value="en_cours">En cours ({stats.parStatut.en_cours})</option>
-                <option value="terminee">Terminée ({stats.parStatut.terminee})</option>
+                {/* <option value="terminee">Terminée ({stats.parStatut.termine})</option> */}
                 <option value="pret">Prêt à retirer ({stats.parStatut.pret})</option>
                 <option value="retire">Retiré ({stats.parStatut.retire})</option>
                 <option value="rejete">Rejeté ({stats.parStatut.rejete})</option>

@@ -1,5 +1,5 @@
 import React from 'react';
-import type { TypeDemande } from '@/types/admin.types';
+import type { TypeDemande } from '@/app/types/admin.types';
 
 type TypeFilterProps = {
   currentFilter: 'all' | TypeDemande;

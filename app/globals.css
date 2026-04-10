@@ -1,9 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --eni-green: #1f8f3a;
+  --eni-green-light: #e9f7ef;
+  --eni-green-dark: #136c2b;
+  --eni-bg: #f4faf6;
+  --eni-border: #d1e7dd;
 }
+
 
 @theme inline {
   --color-background: var(--background);

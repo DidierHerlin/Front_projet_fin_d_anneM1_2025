@@ -149,7 +149,7 @@ export default function MesDemandesPage() {
             <DemandesTable
               demandes={demandesFiltrees}
               onResetFilters={hasFilters ? resetFilters : undefined}
-              showFilterInfo={hasFilters}
+              showFilterInfo={!!hasFilters}
             />
           </div>
         )}

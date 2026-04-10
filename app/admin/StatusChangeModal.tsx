@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import type { DemandeUnifiee } from '@/types/admin.types';
+import type { DemandeUnifiee } from '@/app/types/admin.types';
 
 type StatusChangeModalProps = {
   demande: DemandeUnifiee;

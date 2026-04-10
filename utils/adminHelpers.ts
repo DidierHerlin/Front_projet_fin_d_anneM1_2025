@@ -1,6 +1,6 @@
 // utils/adminHelpers.ts
 
-import type { StatutDemande, TypeDemande } from '@/types/admin.types';
+import type { StatutDemande, TypeDemande } from '@/app/types/admin.types';
 
 export const getToken = () => {
   const accessToken = localStorage.getItem('access_token');

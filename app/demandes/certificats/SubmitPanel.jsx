@@ -1,7 +1,9 @@
+// En .jsx, on ne définit pas d'interface
 export default function SubmitPanel({
   loading,
   disabled,
-  onSubmit
+  onSubmit,
+  submitLabel = "Soumettre"
 }) {
   return (
     <div className="bg-white rounded-xl border border-gray-200 p-6 shadow-sm">
@@ -9,7 +11,7 @@ export default function SubmitPanel({
         <div className="flex-1">
           <h3 className="text-base font-medium text-gray-900 mb-1.5">Soumettre votre demande</h3>
           <p className="text-sm text-gray-600">
-            Cliquez sur le bouton pour soumettre votre demande de certificat de scolarité. 
+            Cliquez sur le bouton pour soumettre votre demande. 
             Vous recevrez un email de confirmation.
           </p>
         </div>
@@ -37,7 +39,7 @@ export default function SubmitPanel({
             ) : (
               <>
                 <span className="text-sm">📄</span>
-                <span className="text-sm">Soumettre</span>
+                <span className="text-sm">{submitLabel}</span>
               </>
             )}
           </button>

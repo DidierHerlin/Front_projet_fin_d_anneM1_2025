@@ -213,7 +213,8 @@ export const loadAllDemandes = async (
     // Attestations
     try {
       const response = await attestationAPI.getMyAttestations();
-      dataAttestations = response.attestations || response.data || [];
+      const rawData = response.attestations || response.data || [];
+      dataAttestations = Array.isArray(rawData) ? rawData.flat() : [];
       console.log(`✅ Attestations: ${dataAttestations.length}`);
     } catch (e) {
       console.warn('⚠️ Erreur attestations:', e);
@@ -288,7 +289,7 @@ export const unifierDemandes = (
       type: typeUnifie,
       originalType: typeOrigine,
       numero: d.id_attestation || `ATT-${d.id || i}`,
-      date_demande: d.date_creation || d.date_demande || new Date().toISOString(),
+      date_demande: (d as any).date_creation || (d as any).date_demande || new Date().toISOString(),
       statut: d.statut || 'en_attente',
       details: {
         titre,
@@ -346,7 +347,7 @@ export const unifierDemandes = (
       date_demande: d.created_at || new Date().toISOString(),
       statut: d.statut || 'en_attente',
       details: {
-        titre: getDisplayTitle(typeUnifie, d.sous_type),
+        titre: getDisplayTitle(typeUnifie, d.sous_type || undefined),
         sous_type: d.sous_type || undefined,
         quantite: q,
         prix_unitaire: typeUnifie === 'releve' || typeUnifie === 'certificat' ? 2000 : 3000,

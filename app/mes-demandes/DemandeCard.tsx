@@ -49,7 +49,7 @@ export default function DemandeCard({ demande }: DemandeCardProps) {
   };
 
   // Fonction pour formater la date de naissance
-  const formatDateNaissance = (dateString) => {
+  const formatDateNaissance = (dateString: string | undefined | null) => {
     if (!dateString) return 'Non spécifiée';
     try {
       const date = new Date(dateString);

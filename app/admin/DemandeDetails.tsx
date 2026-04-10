@@ -1,5 +1,5 @@
 import React from 'react';
-import type { DetailsReleve, DetailsCertificat, DetailsAttestation, TypeDemande } from '@/types/admin.types';
+import type { DetailsReleve, DetailsCertificat, DetailsAttestation, TypeDemande } from '@/app/types/admin.types';
 
 type DemandeDetailsProps = {
   type: TypeDemande;

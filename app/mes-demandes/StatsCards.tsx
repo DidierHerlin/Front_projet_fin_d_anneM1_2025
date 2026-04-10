@@ -57,7 +57,7 @@ export default function StatsCards({ demandes }: StatsCardsProps) {
       </div>
 
       {/* Terminées */}
-      <div className="bg-white rounded-2xl border border-gray-200 p-6">
+      {/* <div className="bg-white rounded-2xl border border-gray-200 p-6">
         <div className="flex items-center justify-between">
           <div>
             <p className="text-sm text-gray-500">Terminées</p>
@@ -69,7 +69,7 @@ export default function StatsCards({ demandes }: StatsCardsProps) {
             </svg>
           </div>
         </div>
-      </div>
+      </div> */}
     </div>
   );
 }

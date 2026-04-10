@@ -1,5 +1,5 @@
 import React from 'react';
-import type { DemandeUnifiee, DetailsCertificat } from '@/types/admin.types';
+import type { DemandeUnifiee, DetailsCertificat } from '@/app/types/admin.types';
 import { formatDate, getStatutBadgeStyles, getTypeBadgeStyles } from '@/utils/adminHelpers';
 import { DemandeDetails } from './DemandeDetails';
 

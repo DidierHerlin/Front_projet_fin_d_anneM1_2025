@@ -144,7 +144,7 @@ export default function ProfilPage() {
     }
   };
 
-  const handleInputChange = (e) => {
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({
       ...prev,
@@ -154,7 +154,7 @@ export default function ProfilPage() {
     setSuccess('');
   };
 
-  const handlePasswordChange = (e) => {
+  const handlePasswordChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setPasswordData(prev => ({
       ...prev,
@@ -164,7 +164,7 @@ export default function ProfilPage() {
     setPasswordSuccess('');
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setSaving(true);
     setError('');
@@ -199,7 +199,7 @@ export default function ProfilPage() {
       }
 
       // Si c'est un étudiant, mettre à jour les infos supplémentaires
-      if (user?.role === 'etudiant') {
+      if ((user as any)?.role === 'etudiant') {
         const etudiantUpdateData = new FormData();
         etudiantUpdateData.append('contact', formData.contact);
         etudiantUpdateData.append('immatricule', formData.immatricule);
@@ -226,7 +226,7 @@ export default function ProfilPage() {
         setSuccess('');
       }, 2000);
 
-    } catch (error) {
+    } catch (error:any) {
       console.error('Erreur:', error);
       setError(error.message || 'Erreur lors de la sauvegarde');
     } finally {
@@ -234,7 +234,7 @@ export default function ProfilPage() {
     }
   };
 
-  const handleChangePassword = async (e) => {
+  const handleChangePassword = async (e: React.FormEvent) => {
     e.preventDefault();
     setChangingPassword(true);
     setPasswordError('');
@@ -296,14 +296,13 @@ export default function ProfilPage() {
       }
 
     } catch (error) {
-      console.error('❌ Erreur changement mot de passe:', error);
-      setPasswordError(error.message || 'Erreur lors du changement de mot de passe');
-    } finally {
-      setChangingPassword(false);
+     console.error('❌ Erreur changement mot de passe:', error);
+  const message = error instanceof Error ? error.message : 'Erreur lors du changement de mot de passe';
+  setPasswordError(message);
     }
   };
 
-  const handlePhotoSelect = async (e) => {
+  const handlePhotoSelect = async (e:any) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
@@ -321,7 +320,7 @@ export default function ProfilPage() {
     // Prévisualisation
     const reader = new FileReader();
     reader.onloadend = () => {
-      setPhotoPreview(reader.result);
+      setPhotoPreview(reader.result as any );
     };
     reader.readAsDataURL(file);
 
@@ -492,7 +491,7 @@ export default function ProfilPage() {
 
                   {/* Bouton modifier photo */}
                   <button
-                    onClick={() => fileInputRef.current?.click()}
+                    onClick={() => (fileInputRef.current as any )?.click()}
                     disabled={uploadingPhoto}
                     className="absolute bottom-0 right-0 bg-green-600 text-white p-2 rounded-full shadow-lg hover:bg-green-700 transition disabled:opacity-50"
                     title="Changer la photo"
@@ -538,11 +537,11 @@ export default function ProfilPage() {
                 <div className="text-center">
                   <p className="text-sm text-gray-600 mb-2">Rôle</p>
                   <span className={`inline-flex items-center px-4 py-2 rounded-full text-sm font-semibold ${
-                    user?.role === 'etudiant' 
+                   (user as any) ?.role  === 'etudiant' 
                       ? 'bg-blue-100 text-blue-800' 
                       : 'bg-purple-100 text-purple-800'
                   }`}>
-                    {user?.role === 'etudiant' ? '🎓 Étudiant' : '👔 Scolarité'}
+                    {(user as any)?.role === 'etudiant' ? '🎓 Étudiant' : '👔 Scolarité'}
                   </span>
                 </div>
               </div>
@@ -601,7 +600,7 @@ export default function ProfilPage() {
                 </div>
 
                 {/* Champs spécifiques aux étudiants */}
-                {user?.role === 'etudiant' && (
+                {(user as any )?.role === 'etudiant' && (
                   <>
                     {/* Contact */}
                     <div>
@@ -767,7 +766,7 @@ export default function ProfilPage() {
                     className="w-full border-2 border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
                     required
                     autoComplete="new-password"
-                    minLength="6"
+                    minLength={6}
                   />
                   <p className="text-xs text-gray-500 mt-1">
                     Minimum 6 caractères
@@ -787,7 +786,7 @@ export default function ProfilPage() {
                     className="w-full border-2 border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
                     required
                     autoComplete="new-password"
-                    minLength="6"
+                    minLength={6}
                   />
                 </div>
 

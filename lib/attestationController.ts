@@ -1,5 +1,6 @@
 // lib/attestationController.ts
-import axios, { AxiosInstance, AxiosRequestConfig, AxiosResponse, AxiosError } from 'axios';
+import axios, { AxiosInstance, AxiosRequestConfig, AxiosResponse, AxiosError ,InternalAxiosRequestConfig} from 'axios';
+
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api';
 
@@ -53,7 +54,7 @@ const api: AxiosInstance = axios.create({
 
 // Interceptor pour ajouter le token automatiquement
 api.interceptors.request.use(
-  (config: AxiosRequestConfig) => {
+  (config: InternalAxiosRequestConfig) => {
     const token = typeof window !== 'undefined' ? localStorage.getItem('access_token') : null;
     
     if (token && config.headers) {

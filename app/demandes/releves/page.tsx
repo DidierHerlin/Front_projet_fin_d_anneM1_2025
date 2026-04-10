@@ -1,4 +1,3 @@
-// app/releves/page.tsx
 'use client';
 import { useState, useMemo, useEffect } from "react";
 import { useAuth } from "@/contexts/AuthContext";
@@ -15,39 +14,43 @@ import {
   calculerTotalReleves,
   calculerPrixTotal,
   validerFormulaire,
-  preparerPayload,
-  envoyerDemandeAPI,
-  traiterReponseAPI,
-  gererErreurAPI,
   afficherErreurValidation,
-  getToken,
   getCurrentYear,
   type FormData
 } from "@/lib/relevesController";
 
-export default function RelevesPage() {
+export default function RelevesPage({
+  onAdd,
+}: {
+  onAdd: (item: {
+    type: 'releve';
+    niveaux: {
+      niveau: string;
+      anneeStart: string;
+      anneeEnd: string;
+      nombre: number;
+    }[];
+    total: number;
+  }) => void;
+}) {
   const { user, profile, loading: authLoading } = useAuth();
   const router = useRouter();
   const [isReady, setIsReady] = useState(false);
 
   useEffect(() => {
     if (!authLoading) {
-      if (!user) {
-        router.push('/login');
-      } else {
-        setIsReady(true);
-      }
+      if (!user) router.push('/login');
+      else setIsReady(true);
     }
   }, [authLoading, user, router]);
 
   const [formData, setFormData] = useState<FormData>(initialiserFormulaire());
-  const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const handleChange = (level: string, field: keyof FormData[string], value: string | boolean) => {
-    setFormData({ 
-      ...formData, 
-      [level]: { ...formData[level], [field]: value } 
+    setFormData({
+      ...formData,
+      [level]: { ...formData[level], [field]: value }
     });
     setError(null);
   };
@@ -56,39 +59,27 @@ export default function RelevesPage() {
   const totalPrix = calculerPrixTotal(totalReleves);
   const currentYear = getCurrentYear();
 
-  const handleSubmit = async () => {
-    if (!user) {
-      afficherErreurValidation("Veuillez vous connecter pour faire une demande");
-      router.push('/login');
-      return;
-    }
-
+  const handleSubmit = () => {
     const validation = validerFormulaire(formData);
     if (!validation.valide) {
       afficherErreurValidation(validation.erreur!);
       return;
     }
 
-    setLoading(true);
-    setError(null);
+    const item = {
+      type: 'releve' as const,
+      niveaux: Object.entries(formData)
+        .filter(([_, d]) => d.selected)
+        .map(([niveau, d]) => ({
+          niveau,
+          anneeStart: d.anneeStart,
+          anneeEnd: d.anneeEnd,
+          nombre: parseInt(d.nombre),
+        })),
+      total: totalPrix,
+    };
 
-    try {
-      const payload = preparerPayload(formData);
-      console.log("📤 Envoi de la demande:", payload);
-
-      const token = getToken();
-      if (!token) {
-        throw new Error("Token d'authentification manquant");
-      }
-
-      const data = await envoyerDemandeAPI(payload, token);
-      traiterReponseAPI(data, router);
-
-    } catch (err) {
-      gererErreurAPI(err as Error);
-    } finally {
-      setLoading(false);
-    }
+    onAdd(item); // 🔥 envoie vers HomePage
   };
 
   const reinitialiserFormulaire = () => {
@@ -96,42 +87,45 @@ export default function RelevesPage() {
     setError(null);
   };
 
-  if (!isReady) {
-    return <LoadingSpinner />;
-  }
+  if (!isReady) return <LoadingSpinner />;
 
   return (
     <div className="min-h-screen bg-gray-50 flex items-center justify-center p-6">
       <div className="w-full max-w-6xl">
         <div className="text-center mb-10">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Demande de relevé des notes</h1>
-          <p className="text-gray-600">Remplissez le formulaire ci-dessous pour faire votre demande</p>
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">
+            Demande de relevé des notes
+          </h1>
+          <p className="text-gray-600">
+            Remplissez le formulaire ci-dessous pour faire votre demande
+          </p>
         </div>
-        
-        <ErrorMessage 
-          error={error} 
-          onClose={() => setError(null)} 
+
+        <ErrorMessage
+          error={error}
+          onClose={() => setError(null)}
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          
+
           <PersonalInfoCard profile={profile} />
 
-          <LevelSelectionCard 
+          <LevelSelectionCard
             niveaux={NIVEAUX}
             formData={formData}
             currentYear={currentYear}
             onLevelChange={handleChange}
           />
 
-          <SummaryCard 
+          <SummaryCard
             totalPrix={totalPrix}
             totalReleves={totalReleves}
             prixParReleve={PRIX_PAR_RELEVE}
-            loading={loading}
+            loading={false}
             user={user}
             onReset={reinitialiserFormulaire}
             onSubmit={handleSubmit}
+            submitLabel="Ajouter"
           />
 
         </div>

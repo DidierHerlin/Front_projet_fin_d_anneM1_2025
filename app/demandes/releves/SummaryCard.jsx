@@ -6,7 +6,8 @@ export default function SummaryCard({
   loading, 
   user, 
   onReset, 
-  onSubmit 
+  onSubmit,
+  submitLabel = "Ajouter" // <--- 1. On ajoute la prop ici avec une valeur par défaut
 }) {
   return (
     <div className="bg-white rounded-2xl border border-gray-200 p-8 shadow-sm md:col-span-2">
@@ -34,23 +35,13 @@ export default function SummaryCard({
 
           <button
             onClick={onSubmit}
-            disabled={loading || !user || totalReleves === 0}
-            className="bg-gray-900 hover:bg-black text-white px-8 py-3 rounded-xl text-lg font-medium transition disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+            className="w-full py-3 px-6 rounded-xl bg-[var(--eni-green)] text-white font-semibold hover:bg-[var(--eni-green-dark)] transition flex items-center justify-center gap-2"
           >
-            {loading ? (
-              <>
-                <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                Envoi en cours...
-              </>
-            ) : (
-              <>
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
-                </svg>
-                Envoyer la demande
-              </>
-            )}
+            {/* 2. On utilise submitLabel ici */}
+            <span>{submitLabel === "Ajouter" ? "➕" : "📄"}</span>
+            {submitLabel}
           </button>
+
         </div>
       </div>
     </div>

@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useRouter } from "next/navigation";
-import type { DemandeUnifiee, StatutDemande, TypeDemande, StatistiquesAdmin } from '@/types/admin.types';
+import type { DemandeUnifiee, StatutDemande, TypeDemande, StatistiquesAdmin } from '@/app/types/admin.types';
 import { getToken } from '@/utils/adminHelpers';
 import { StatisticsCard } from './StatisticsCard';
 import { StatusFilter } from './StatusFilter';

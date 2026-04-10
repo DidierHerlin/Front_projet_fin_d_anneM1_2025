@@ -1,10 +1,10 @@
-// utils/relevesController.ts
 import Swal from 'sweetalert2';
 
 // Types
 export interface FormDataItem {
   selected: boolean;
-  annee: string;
+  anneeStart: string;
+  anneeEnd: string;
   nombre: string;
 }
 
@@ -42,7 +42,7 @@ export const NIVEAUX = ["L1", "L2", "L3", "M1", "M2"] as const;
 // Initialisation du formulaire
 export const initialiserFormulaire = (): FormData => {
   return NIVEAUX.reduce((acc: FormData, level: string) => {
-    acc[level] = { selected: false, annee: "", nombre: "" };
+    acc[level] = { selected: false, anneeStart: "", anneeEnd: "", nombre: "" };
     return acc;
   }, {});
 };
@@ -64,40 +64,42 @@ export const validerFormulaire = (formData: FormData): ValidationResult => {
   const relevesSelectionnes = Object.entries(formData).filter(([_, data]) => data.selected);
 
   if (relevesSelectionnes.length === 0) {
-    return { 
-      valide: false, 
-      erreur: "Veuillez sélectionner au moins un niveau de relevé" 
+    return {
+      valide: false,
+      erreur: "Veuillez sélectionner au moins un niveau de relevé"
     };
   }
 
   for (const [niveau, data] of relevesSelectionnes) {
-    if (!data.annee || data.annee.trim() === "") {
-      return { 
-        valide: false, 
-        erreur: `Veuillez saisir l'année académique pour ${niveau}` 
+    const anneeStart = parseInt(data.anneeStart || "");
+    const anneeEnd = parseInt(data.anneeEnd || "");
+
+    if (!anneeStart || !anneeEnd) {
+      return {
+        valide: false,
+        erreur: `Veuillez saisir les années académiques pour ${niveau}`
       };
     }
 
-    const annee = parseInt(data.annee);
-    if (isNaN(annee) || annee < 2000 || annee > 2100) {
-      return { 
-        valide: false, 
-        erreur: `Année invalide pour ${niveau} (doit être entre 2000 et 2100)` 
+    if (anneeStart < 2000 || anneeStart > 2100 || anneeEnd < 2000 || anneeEnd > 2100) {
+      return {
+        valide: false,
+        erreur: `Années invalides pour ${niveau}`
       };
     }
 
     if (!data.nombre || data.nombre.trim() === "") {
-      return { 
-        valide: false, 
-        erreur: `Veuillez saisir le nombre de relevés pour ${niveau}` 
+      return {
+        valide: false,
+        erreur: `Veuillez saisir le nombre de relevés pour ${niveau}`
       };
     }
 
     const nombre = parseInt(data.nombre);
     if (isNaN(nombre) || nombre < 1 || nombre > 10) {
-      return { 
-        valide: false, 
-        erreur: `Nombre de relevés invalide pour ${niveau} (doit être entre 1 et 10)` 
+      return {
+        valide: false,
+        erreur: `Nombre de relevés invalide pour ${niveau}`
       };
     }
   }
@@ -105,7 +107,7 @@ export const validerFormulaire = (formData: FormData): ValidationResult => {
   return { valide: true, erreur: null };
 };
 
-// Préparation du payload pour l'API
+// Préparation du payload
 export const preparerPayload = (formData: FormData): APIPayload => {
   const relevesSelectionnes: DemandeItem[] = Object.entries(formData)
     .filter(([_, data]) => data.selected)
@@ -116,8 +118,8 @@ export const preparerPayload = (formData: FormData): APIPayload => {
 
   const anneesUniques: number[] = [...new Set(
     Object.values(formData)
-      .filter(data => data.selected && data.annee)
-      .map(data => parseInt(data.annee))
+      .filter(data => data.selected && data.anneeStart && data.anneeEnd)
+      .flatMap(data => [parseInt(data.anneeStart), parseInt(data.anneeEnd)])
   )];
 
   return {
@@ -126,7 +128,7 @@ export const preparerPayload = (formData: FormData): APIPayload => {
   };
 };
 
-// Envoi de la demande à l'API
+// Envoi API
 export const envoyerDemandeAPI = async (payload: APIPayload, token: string): Promise<APIResponse> => {
   const response = await fetch('http://127.0.0.1:8000/api/relevenote/creer/', {
     method: 'POST',
@@ -140,7 +142,6 @@ export const envoyerDemandeAPI = async (payload: APIPayload, token: string): Pro
   const data: APIResponse = await response.json();
 
   if (!response.ok) {
-    // Gestion des erreurs de validation
     if (data.details) {
       const erreurs = Object.entries(data.details)
         .map(([champ, messages]) => `${champ}: ${Array.isArray(messages) ? messages.join(', ') : messages}`)
@@ -153,37 +154,32 @@ export const envoyerDemandeAPI = async (payload: APIPayload, token: string): Pro
   return data;
 };
 
-// Traitement de la réponse de l'API avec SweetAlert2
+// Succès
 export const traiterReponseAPI = (data: APIResponse, router: any): void => {
   console.log("✅ Demande créée avec succès:", data);
 
-  // Notification de succès avec SweetAlert2
   Swal.fire({
     icon: 'success',
     title: 'Demande créée avec succès !',
     html: `
       <div style="text-align: left; padding: 10px;">
-        <p style="margin: 8px 0;"><strong>Numéro:</strong> ${data.numero}</p>
-        <p style="margin: 8px 0;"><strong>Total:</strong> ${data.total_exemplaires} exemplaire(s)</p>
-        <p style="margin: 8px 0;"><strong>Statut:</strong> <span style="color: #10b981; font-weight: 600;">${data.statut}</span></p>
+        <p><strong>Numéro:</strong> ${data.numero}</p>
+        <p><strong>Total:</strong> ${data.total_exemplaires} exemplaire(s)</p>
+        <p><strong>Statut:</strong> <span style="color:#10b981;font-weight:600;">${data.statut}</span></p>
       </div>
     `,
     confirmButtonText: 'Voir mes demandes',
     confirmButtonColor: '#10b981',
-    timer: 5000,
-    timerProgressBar: true,
     showCloseButton: true,
-    allowOutsideClick: false
-  }).then((result) => {
-    // Redirection après la fermeture de l'alerte
+  }).then(() => {
     router.push('/mes-demandes');
   });
 };
 
-// Gestion des erreurs d'API avec SweetAlert2
+// Erreur API
 export const gererErreurAPI = (err: Error): void => {
   console.error("❌ Erreur:", err);
-  
+
   Swal.fire({
     icon: 'error',
     title: 'Erreur',
@@ -194,7 +190,7 @@ export const gererErreurAPI = (err: Error): void => {
   });
 };
 
-// Affichage d'erreur de validation avec SweetAlert2
+// Erreur validation
 export const afficherErreurValidation = (erreur: string): void => {
   Swal.fire({
     icon: 'warning',
@@ -206,12 +202,8 @@ export const afficherErreurValidation = (erreur: string): void => {
   });
 };
 
-// Récupération du token d'authentification
-export const getToken = (): string | null => {
-  return localStorage.getItem('access_token');
-};
+// Token
+export const getToken = (): string | null => localStorage.getItem('access_token');
 
 // Année courante
-export const getCurrentYear = (): number => {
-  return new Date().getFullYear();
-};
+export const getCurrentYear = (): number => new Date().getFullYear();

@@ -1,7 +1,7 @@
 // components/admin/DemandeTable.tsx
 
 import React, { useState, useMemo } from 'react';
-import type { DemandeUnifiee, DetailsAttestation, DetailsCertificat } from '@/types/admin.types';
+import type { DemandeUnifiee, DetailsAttestation, DetailsCertificat } from '@/app/types/admin.types';
 import { formatDate, getStatutBadgeStyles, getTypeBadgeStyles } from '@/utils/adminHelpers';
 
 type DemandeTableProps = {
@@ -363,8 +363,8 @@ export const DemandeTable: React.FC<DemandeTableProps> = ({
                 <div>
                   <p className="text-xs text-gray-500">Prix unitaire</p>
                   <p className="text-sm font-medium">
-                    {(demande.details as DetailsAttestation).prix 
-                      ? `${formatNumber((demande.details as DetailsAttestation).prix)} Ar` 
+                    {(demande.details as DetailsAttestation).prix !== undefined
+                      ? `${formatNumber((demande.details as DetailsAttestation).prix !)} Ar` 
                       : 'N/A'}
                   </p>
                 </div>
@@ -372,8 +372,8 @@ export const DemandeTable: React.FC<DemandeTableProps> = ({
               <div className="mt-2">
                 <p className="text-xs text-gray-500">Total payé</p>
                 <p className="text-sm font-medium text-green-600">
-                  {(demande.details as DetailsAttestation).total_paye 
-                    ? `${formatNumber((demande.details as DetailsAttestation).total_paye)} Ar` 
+                  {(demande.details as DetailsAttestation).total_paye !== undefined
+                    ? `${formatNumber((demande.details as DetailsAttestation).total_paye!)} Ar` 
                     : 'N/A'}
                 </p>
               </div>
