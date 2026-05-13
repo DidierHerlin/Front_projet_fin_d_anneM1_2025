@@ -17,6 +17,7 @@ import { certificatAPI } from "@/lib/certificatController";
 import { TYPES_ATTESTATION } from "@/utils/attestationUtils";
 
 type View = 'releve' | 'attestation' | 'certificat' | null;
+type LieuRecuperation = 'fianarantsoa' | 'toliara' | null;
 
 // ─── Types panier ────────────────────────────────────────────────
 interface ReleveItem {
@@ -63,6 +64,7 @@ export default function HomePage() {
   const [activeView, setActiveView] = useState<View>(null);
   const [panier, setPanier] = useState<PanierItem[]>([]);
   const [sending, setSending] = useState(false);
+  const [lieuRecuperation, setLieuRecuperation] = useState<LieuRecuperation>(null);
 
   useEffect(() => {
     if (!loading && !user) router.push('/login');
@@ -101,11 +103,19 @@ export default function HomePage() {
     setPanier(prev => prev.filter((_, i) => i !== index));
   };
 
-  const handleViderPanier = () => setPanier([]);
+  const handleViderPanier = () => {
+    setPanier([]);
+    setLieuRecuperation(null);
+  };
 
   // ─── Envoi groupé ───────────────────────────────────────────
   const handleSendAll = async () => {
     if (panier.length === 0) return;
+
+    if (!lieuRecuperation) {
+      gererErreurAPI(new Error("Veuillez choisir un lieu de récupération"));
+      return;
+    }
 
     setSending(true);
     try {
@@ -124,7 +134,7 @@ export default function HomePage() {
           )];
 
           const data = await envoyerDemandeAPI(
-            { demandes, annee_universitaire: annees },
+            { demandes, annee_universitaire: annees, lieu_recuperation: lieuRecuperation },
             token
           );
           traiterReponseAPI(data, router);
@@ -134,6 +144,7 @@ export default function HomePage() {
             type_attestation: item.typeAttestation,
             annee_scolaire: item.anneeScolaire,
             quantite: item.quantite,
+            lieu_recuperation: lieuRecuperation,
           });
 
         } else if (item.type === 'certificat') {
@@ -143,11 +154,13 @@ export default function HomePage() {
             date_naissance: item.dateNaissance,
             lieu_naissance: item.lieuNaissance,
             quantite: item.quantite,
+            lieu_recuperation: lieuRecuperation,
           });
         }
       }
 
       setPanier([]);
+      setLieuRecuperation(null);
       router.push('/mes-demandes');
 
     } catch (err: any) {
@@ -224,7 +237,6 @@ export default function HomePage() {
                       key={index}
                       className="border border-gray-200 rounded-xl p-4 bg-gray-50 flex justify-between items-start gap-4"
                     >
-                      {/* Détail item */}
                       <div className="flex-1">
 
                         {item.type === 'releve' && (
@@ -268,7 +280,6 @@ export default function HomePage() {
                         </p>
                       </div>
 
-                      {/* Bouton supprimer */}
                       <button
                         onClick={() => handleRemove(index)}
                         className="text-sm text-red-500 hover:text-red-700 hover:underline whitespace-nowrap"
@@ -279,8 +290,42 @@ export default function HomePage() {
                   ))}
                 </div>
 
-                {/* Total + actions */}
-                <div className="mt-6 pt-4 border-t border-gray-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+                {/* ── LIEU DE RÉCUPÉRATION ── */}
+                <div className="mt-6 pt-4 border-t border-gray-200">
+                  <p className="text-sm font-semibold text-gray-700 mb-3">
+                    📍 Lieu de récupération
+                  </p>
+                  <div className="flex gap-3">
+                    <button
+                      onClick={() => setLieuRecuperation('fianarantsoa')}
+                      className={`flex-1 py-3 rounded-xl border-2 font-medium transition text-sm ${
+                        lieuRecuperation === 'fianarantsoa'
+                          ? 'border-[var(--eni-green)] bg-[var(--eni-green-light)] text-[var(--eni-green-dark)]'
+                          : 'border-gray-200 bg-white text-gray-600 hover:border-[var(--eni-green)]'
+                      }`}
+                    >
+                      🏫 Fianarantsoa
+                    </button>
+                    <button
+                      onClick={() => setLieuRecuperation('toliara')}
+                      className={`flex-1 py-3 rounded-xl border-2 font-medium transition text-sm ${
+                        lieuRecuperation === 'toliara'
+                          ? 'border-[var(--eni-green)] bg-[var(--eni-green-light)] text-[var(--eni-green-dark)]'
+                          : 'border-gray-200 bg-white text-gray-600 hover:border-[var(--eni-green)]'
+                      }`}
+                    >
+                      🏫 Toliara
+                    </button>
+                  </div>
+                  {!lieuRecuperation && (
+                    <p className="text-xs text-red-400 mt-2">
+                      * Veuillez choisir un lieu de récupération avant d'envoyer
+                    </p>
+                  )}
+                </div>
+
+                {/* ── TOTAL + ACTIONS ── */}
+                <div className="mt-4 pt-4 border-t border-gray-200 flex flex-col sm:flex-row items-center justify-between gap-4">
                   <p className="text-lg font-bold text-[var(--eni-green-dark)]">
                     Total : {grandTotal.toLocaleString()} Ar
                   </p>
@@ -293,13 +338,14 @@ export default function HomePage() {
                     </button>
                     <button
                       onClick={handleSendAll}
-                      disabled={sending}
+                      disabled={sending || !lieuRecuperation}
                       className="px-6 py-2 rounded-xl bg-[var(--eni-green)] text-white hover:bg-[var(--eni-green-dark)] transition disabled:opacity-50 font-medium"
                     >
                       {sending ? "⏳ Envoi en cours..." : "📤 Envoyer tout"}
                     </button>
                   </div>
                 </div>
+
               </div>
             )}
           </>
@@ -308,19 +354,15 @@ export default function HomePage() {
         {/* ── MODALS ── */}
         {activeView !== null && (
           <ModalENI onClose={() => setActiveView(null)}>
-
             {activeView === 'releve' && (
               <RelevesContent onAdd={handleAddReleve} />
             )}
-
             {activeView === 'attestation' && (
               <AttestationsContent onAdd={handleAddAttestation} />
             )}
-
             {activeView === 'certificat' && (
               <CertificatsContent onAdd={handleAddCertificat} />
             )}
-
           </ModalENI>
         )}
 

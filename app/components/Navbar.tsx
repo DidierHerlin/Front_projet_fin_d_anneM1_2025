@@ -30,7 +30,11 @@ export default function Navbar() {
             </Link>
           ) : (
             <>
-              <Link href="/demandes/releves" className="hover:text-green-700 transition-colors">
+              {
+              <Link href="/" className="hover:text-green-700 transition-colors">
+                Acceuil
+              </Link>
+              /* <Link href="/demandes/releves" className="hover:text-green-700 transition-colors">
                 Relevé de note
               </Link>
               <Link href="/demandes/attestations" className="hover:text-green-700 transition-colors">
@@ -38,7 +42,7 @@ export default function Navbar() {
               </Link>
               <Link href="/demandes/certificats" className="hover:text-green-700 transition-colors">
                 Certificat
-              </Link>
+              </Link> */}
             </>
           )}
         </div>
