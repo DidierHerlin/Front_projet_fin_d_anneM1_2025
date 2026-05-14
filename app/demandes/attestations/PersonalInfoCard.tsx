@@ -1,4 +1,4 @@
-export default function PersonalInfoCard({ profile }) {
+export default function PersonalInfoCard({ profile }: { profile: any }) {
   const nomComplet = profile?.nom_complet || `${profile?.nom || ''} ${profile?.prenoms || ''}`.trim();
   const immatricule = profile?.immatricule || profile?.numero_inscription || '';
 
