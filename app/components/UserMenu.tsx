@@ -242,7 +242,7 @@ export function UserMenu() {
               {userInfo.role === 'scolarite' && (
                 <Link
                   className="flex items-center px-3 py-2 hover:bg-gray-50 rounded transition-colors text-gray-700 hover:text-gray-900 text-sm"
-                  href="/admin"
+                  href="/scolarite"
                   onClick={() => setOpen(false)}
                 >
                   <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">

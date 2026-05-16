@@ -1,4 +1,4 @@
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost';
 
 export interface PasswordResetRequest {
   email: string;
@@ -52,7 +52,7 @@ export async function requestPasswordReset(email: string): Promise<ApiResponse> 
  */
 export async function verifyResetCode(email: string, code: string): Promise<ApiResponse> {
   try {
-    const response = await fetch(`http://127.0.0.1:8000/api/verify-code/`, {
+    const response = await fetch(`http://localhost/api/verify-code/`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -81,7 +81,7 @@ export async function resetPasswordConfirm(
   confirmPassword: string
 ): Promise<ApiResponse> {
   try {
-    const response = await fetch(`http://127.0.0.1:8000/api/reset-password/`, {
+    const response = await fetch(`http://localhost/api/reset-password/`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

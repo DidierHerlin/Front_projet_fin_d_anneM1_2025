@@ -25,7 +25,7 @@ export default function Navbar() {
         {/* MENUS */}
         <div className="flex gap-8 text-gray-700 font-medium">
           {isAdmin ? (
-            <Link href="/admin" className="hover:text-green-700 transition-colors">
+            <Link href="/scolarite" className="hover:text-green-700 transition-colors">
               Tableau de bord
             </Link>
           ) : (

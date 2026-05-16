@@ -4,7 +4,7 @@
 import { createContext, useContext, useEffect, useState, useCallback } from 'react';
 
 // URL de votre API Django
-const API_BASE_URL = 'http://localhost:8000/api';
+const API_BASE_URL = 'http://localhost/api';
 
 export type User = {
   id?: string;

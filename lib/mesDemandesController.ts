@@ -198,7 +198,7 @@ export const loadAllDemandes = async (
 
     // Relevés
     try {
-      const response = await fetch('http://127.0.0.1:8000/api/relevenote/mes-demandes/', {
+      const response = await fetch('http://localhost/api/relevenote/mes-demandes/', {
         headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' }
       });
       if (response.ok) {

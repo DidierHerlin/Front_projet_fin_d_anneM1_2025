@@ -79,7 +79,7 @@ export default function HomePage() {
   }
 
   if (profile.role === 'scolarite') {
-    router.push('/admin');
+    router.push('/scolarite');
     return null;
   }
 

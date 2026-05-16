@@ -2,7 +2,7 @@ import { storageService, type Demande } from './storage';
 import { getCurrentUser } from './auth';
 
 // URL de l'API - Utiliser 127.0.0.1 pour correspondre aux endpoints existants
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8000';
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost';
 
 // ============================================
 // FONCTION UTILITAIRE POUR RÉCUPÉRER L'UTILISATEUR

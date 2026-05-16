@@ -2,7 +2,7 @@
 import axios from 'axios';
 
 const API = axios.create({
-  baseURL: 'http://127.0.0.1:8000/api/',
+  baseURL: 'http://localhost/api/',
 });
 
 
@@ -16,7 +16,7 @@ API.interceptors.request.use((config) => {
 
 
 export const login = async (credentials) => {
-  const response = await axios.post('http://127.0.0.1:8000/api/auth/token/', {
+  const response = await axios.post('http://localhost/api/auth/token/', {
     email: credentials.email,
     password: credentials.password,
   });

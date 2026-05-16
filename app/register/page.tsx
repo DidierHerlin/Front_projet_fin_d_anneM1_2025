@@ -45,7 +45,7 @@ export default function RegisterPage() {
       console.log('Données envoyées au backend:', payload);
 
       const response = await axios.post(
-        'http://127.0.0.1:8000/api/register/etudiant/',
+        'http://localhost/api/register/etudiant/',
         payload,
         {
           headers: {

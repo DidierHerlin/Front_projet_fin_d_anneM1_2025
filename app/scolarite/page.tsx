@@ -54,7 +54,7 @@ export default function AdminPage() {
         return;
       }
 
-      const response = await fetch('http://localhost:8000/api/scolarite/toutes-demandes/', {
+      const response = await fetch('http://localhost/api/scolarite/toutes-demandes/', {
         headers: {
           'Authorization': authHeader,
           'Content-Type': 'application/json',
@@ -102,7 +102,7 @@ export default function AdminPage() {
         return;
       }
 
-      const response = await fetch('http://localhost:8000/api/scolarite/changer-statut/', {
+      const response = await fetch('http://localhost/api/scolarite/changer-statut/', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

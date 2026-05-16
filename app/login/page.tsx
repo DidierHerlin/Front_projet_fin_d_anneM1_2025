@@ -25,7 +25,7 @@ export default function LoginPage() {
       console.log('🔐 Tentative de connexion...');
       
       // 1. Appel API pour obtenir les tokens
-      const loginResponse = await axios.post('http://127.0.0.1:8000/api/auth/token/', {
+      const loginResponse = await axios.post('http://localhost/api/auth/token/', {
         email: formData.email,
         password: formData.password,
       });
@@ -38,7 +38,7 @@ export default function LoginPage() {
 
       // 3. Récupérer le profil utilisateur
       console.log('📥 Récupération du profil...');
-      const profileResponse = await axios.get('http://127.0.0.1:8000/api/etudiant/me/', {
+      const profileResponse = await axios.get('http://localhost/api/etudiant/me/', {
         headers: {
           Authorization: `Bearer ${loginResponse.data.access}`
         }

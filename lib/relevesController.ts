@@ -130,7 +130,7 @@ export const preparerPayload = (formData: FormData): APIPayload => {
 
 // Envoi API
 export const envoyerDemandeAPI = async (payload: APIPayload, token: string): Promise<APIResponse> => {
-  const response = await fetch('http://127.0.0.1:8000/api/relevenote/creer/', {
+  const response = await fetch('http://localhost/api/relevenote/creer/', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
